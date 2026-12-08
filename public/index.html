@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start uw eigen handel | SSP Hats &amp; Accessories Nederland</title>
+<meta name="description" content="Start uw eigen (online) handel in mode-accessoires. SSP levert hoeden, petten, sjaals, handschoenen, tassen, regenlaarzen, paraplu's en meer uit voorraad. Gratis zakelijk account, met een vaste agent in Nederland.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE ondernemend, direct  IDEA een verkoopdeck dat rekent  PICTURE fotoband + calculator
+   COLOUR antraciet, wit, SSP-rood  TYPE Sora  LAYOUT brede banden, bento, calculator hoog op de pagina */
+:root{--bg:#101112;--card:#1a1b1d;--card2:#202124;--line:#2a2c2f;--ink:#f4f4f2;--soft:#a3a3a0;--acc:#e5243b;--acc2:#ff5a6e;--ok:#25b36a}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:16px/1.6 Sora,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--acc);color:#fff;padding:16px 28px;border-radius:99px;text-decoration:none;border:0;cursor:pointer;font:600 1rem Sora,sans-serif;min-height:48px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(229,36,59,.35)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink);box-shadow:none}
+.btn.full{width:100%}
+nav{position:fixed;inset:0 0 auto;z-index:30;transition:background .3s}
+nav.s{background:rgba(16,17,18,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{text-decoration:none;line-height:1.1}
+.logo b{font-weight:800;font-size:1.25rem;letter-spacing:-.02em}.logo b span{color:var(--acc)}
+.logo small{display:block;font-size:.68rem;color:var(--soft);letter-spacing:.04em}
+.navb{display:flex;gap:10px}
+/* hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:130px 0 40px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:1000px;height:1000px;right:-340px;top:-360px;background:radial-gradient(circle,rgba(229,36,59,.24),transparent 60%);pointer-events:none}
+.kicker{font-size:.9rem;color:var(--soft);margin-bottom:20px}.kicker b{color:var(--acc2)}
+h1{font-size:clamp(2.6rem,7vw,5.8rem);line-height:.98;letter-spacing:-.045em;font-weight:800;max-width:1050px;margin-bottom:26px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{max-width:640px;color:var(--soft);font-size:1.12rem;margin-bottom:34px}
+.lead b{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.words{margin-top:64px;border-block:1px solid var(--line);padding:16px 0;overflow:hidden;white-space:nowrap}
+.words div{display:inline-flex;gap:40px;animation:mq 45s linear infinite;font-size:clamp(1.2rem,2.4vw,1.8rem);font-weight:700;color:#55575b}
+.words span:nth-child(3n+1){color:var(--ink)}
+.words span::after{content:"✦";margin-left:40px;color:var(--acc);font-size:.7em;vertical-align:middle}
+.reel{margin-top:26px;display:flex;gap:16px;width:max-content;animation:mq 60s linear infinite reverse}
+.reel img{width:190px;height:190px;object-fit:cover;border-radius:20px;background:#fff}
+.reel img:nth-child(odd){transform:translateY(14px)}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:110px 0}
+.h2{font-size:clamp(2rem,4.6vw,3.5rem);line-height:1.03;letter-spacing:-.035em;font-weight:800;margin-bottom:16px;max-width:820px;text-wrap:balance}
+.h2 em{font-style:normal;color:var(--acc)}
+.sub{color:var(--soft);max-width:640px;font-size:1.05rem;margin-bottom:44px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.nums div{padding:32px 24px;border-right:1px solid var(--line)}.nums div:last-child{border:0}
+.nums b{display:block;font-size:2.2rem;letter-spacing:-.03em}.nums span{color:var(--soft);font-size:.9rem}
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:34px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.presets button{font:600 .85rem Sora,sans-serif;padding:10px 14px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:42px}
+.presets button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panel label{display:flex;flex-direction:column;gap:8px;font-size:.9rem;color:var(--soft);margin-bottom:22px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.row output{color:var(--ink);font-weight:700;font-size:1.1rem;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.result{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(145deg,#3a0f17,var(--card) 62%)}
+.k{color:var(--soft);font-size:.95rem}
+.bigv{font-size:clamp(2.8rem,6.4vw,4.8rem);font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px;white-space:nowrap}
+.year{font-size:1.1rem;color:var(--ink);margin-bottom:22px}.year b{color:var(--acc2)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px solid var(--line);padding-top:18px;margin-bottom:24px}
+.pair b{display:block;font-size:1.4rem;white-space:nowrap}
+.note{font-size:.8rem;color:#7a7a7d;margin-top:6px}
+/* assortiment */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;grid-auto-flow:dense;gap:14px}
+.tile{position:relative;border-radius:22px;overflow:hidden;background:#fff;text-decoration:none;color:#fff}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.tile:hover img{transform:scale(1.07)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.1) 55%,transparent)}
+.tile div{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}
+.tile h3{font-size:1.15rem;line-height:1.2}
+.tile p{font-size:.82rem;color:#d9d9d6;margin-top:4px}
+.tile.big{grid-column:span 2;grid-row:span 2}.tile.big h3{font-size:1.7rem}.tile.wide{grid-column:span 2}
+/* keuzehulp */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tabs button{font:600 .95rem Sora,sans-serif;padding:12px 20px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:48px}
+.tabs button.on{background:var(--acc);border-color:var(--acc)}
+.plan{display:grid;grid-template-columns:1fr 1.3fr;gap:30px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:34px}
+.plan h3{font-size:1.6rem;letter-spacing:-.02em;line-height:1.15;margin-bottom:12px}
+.plan>div>p{color:var(--soft);margin-bottom:16px}
+.plan ul{list-style:none;margin-bottom:24px}.plan li{padding:9px 0 9px 28px;position:relative;border-bottom:1px solid var(--line)}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--acc2);font-weight:800}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-content:start}
+.picks div{border-radius:16px;overflow:hidden;background:var(--card2);animation:in .5s both}
+.picks img{width:100%;aspect-ratio:1;object-fit:cover;background:#fff}
+.picks span{display:block;padding:8px 12px;font-weight:600;font-size:.88rem}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+/* stappen */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:n}
+.steps div{border-top:2px solid var(--line);padding-top:22px}
+.steps div::before{counter-increment:n;content:"Stap " counter(n);font-size:.8rem;color:var(--acc2);font-weight:600;display:block;margin-bottom:8px}
+.steps div:first-child{border-color:var(--acc)}
+.steps h3{font-size:1.2rem;margin-bottom:6px}.steps p{color:var(--soft)}
+/* aanmelden */
+.signup .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+.checks{list-style:none;margin:26px 0 30px}
+.checks li{padding-left:34px;position:relative;margin-bottom:14px}
+.checks li::before{content:"✓";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--acc);font-size:.75rem;display:grid;place-items:center}
+.agent{display:flex;gap:14px;align-items:center}
+.agent i{width:50px;height:50px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-style:normal;font-weight:800}
+.agent span{color:var(--soft);font-size:.9rem}
+.signup-form{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:34px}
+.bar{height:6px;background:var(--line);border-radius:6px;margin-bottom:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);width:33%;transition:width .4s}
+.stepl{font-size:.85rem;color:var(--soft);margin-bottom:20px}
+.fs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.fs.hide{display:none}
+.fs-t{grid-column:1/-1;font-weight:700;font-size:1.1rem}
+.w{grid-column:1/-1}
+.signup-form label{display:flex;flex-direction:column;gap:6px;font-size:.85rem;color:var(--soft)}
+.signup-form input,.signup-form select{font:inherit;font-size:1rem;color:var(--ink);background:#111214;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+.signup-form input:focus,.signup-form select:focus{outline:0;border-color:var(--acc)}
+.bad{border-color:var(--acc2)!important}
+.chk{flex-direction:row!important;align-items:flex-start;gap:10px!important}
+.chk input{min-height:0!important;width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--acc)}
+.hint{font-size:.8rem;color:#7a7a7d}
+.nav-steps{display:flex;gap:10px;margin-bottom:6px}.nav-steps .btn{flex:1}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn[disabled]{opacity:.6;cursor:wait;transform:none}
+.msg{color:var(--acc2);min-height:1.3em;margin-top:8px;font-size:.9rem}
+.done{text-align:center;padding:30px 6px}.tick{width:64px;height:64px;border-radius:50%;background:var(--ok);font-size:2rem;display:grid;place-items:center;margin:0 auto 14px}.done h3{font-size:1.6rem;margin-bottom:8px}.done p{color:var(--soft)}.small{font-size:.8rem;margin-top:10px}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{font-weight:600;font-size:1.05rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::after{content:"+";color:var(--acc);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);margin-top:10px;max-width:760px}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--soft);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(max-width:960px){.bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:190px}.calc,.plan,.signup .wrap{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}.nums div:nth-child(2){border-right:0}.nums div{border-bottom:1px solid var(--line)}}
+@media(max-width:640px){.navb .ghost{display:none}.steps{grid-template-columns:1fr}.fs{grid-template-columns:1fr}.reel img{width:140px;height:140px}.panel,.signup-form,.plan{padding:22px}.tile.big{grid-row:span 1}.picks{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<nav id="nav"><div class="wrap"><a class="logo" href="#"><b>SSP <span>Nederland</span></b><small>Hats &amp; Accessories · groothandel</small></a><div class="navb"><a class="btn ghost" href="#verdienen">Wat kan ik verdienen?</a><a class="btn" href="#aanmelden">Start nu</a></div></div></nav>
+
+<header class="hero"><div class="wrap">
+  <p class="kicker rv"><b>●</b> Groothandel in mode-accessoires sinds 1987</p>
+  <h1 class="rv">Start uw eigen handel. <em>Wij leveren</em> het assortiment.</h1>
+  <p class="lead rv">Sjaals, handschoenen, tassen, regenlaarzen, paraplu's, vlaggen, kinderaccessoires, en natuurlijk hoeden en petten. <b>Ruim 40 productgroepen uit voorraad, bij één groothandel</b>, met een vaste agent in Nederland. Ideaal voor uw webshop, winkel of marktkraam.</p>
+  <div class="cta rv"><a class="btn" href="#aanmelden">Gratis zakelijk account</a><a class="btn ghost" href="#verdienen">Reken uw winst uit</a></div>
+</div>
+<div class="words"><div id="words"></div></div>
+<div class="reel" id="reel"></div>
+</header>
+
+<div class="wrap"><div class="nums rv"><div><b>1987</b><span>opgericht</span></div><div><b>40+</b><span>productgroepen</span></div><div><b>2×</b><span>per jaar een nieuwe collectie</span></div><div><b>1</b><span>vaste agent in Nederland</span></div></div></div>
+
+<section id="verdienen"><div class="wrap">
+  <h2 class="h2 rv">Hoeveel kunt u <em>verdienen</em>?</h2>
+  <p class="sub rv">Kies een productgroep of schuif zelf met de waarden. Zo ziet u in een paar seconden wat een eigen assortiment kan opleveren.</p>
+  <div class="calc rv">
+    <div class="panel">
+      <div class="presets" id="presets"></div>
+      <label><span class="row">Inkoopprijs per stuk (excl. btw) <output id="o1"></output></span><input type="range" id="buy" min="1" max="40" step="0.5"></label>
+      <label><span class="row">Uw verkoopprijs (incl. btw) <output id="o2"></output></span><input type="range" id="sell" min="3" max="100" step="0.5"></label>
+      <label><span class="row">Verkocht per maand <output id="o3"></output></span><input type="range" id="qty" min="5" max="1000" step="5"></label>
+      <p class="note">Voorbeeldwaarden, geen echte SSP-prijzen. Uw echte inkoopprijzen ziet u na aanmelding. De berekening haalt 21% btw van de verkoopprijs af; verzend- en andere kosten zijn niet meegerekend.</p>
+    </div>
+    <div class="panel result">
+      <span class="k">Brutowinst per maand</span>
+      <div class="bigv" id="r1"></div>
+      <p class="year">Dat is <b id="r4"></b> per jaar</p>
+      <div class="pair"><div><span class="k">Winst per stuk</span><b id="r2"></b></div><div><span class="k">Marge</span><b id="r3"></b></div></div>
+      <a class="btn" href="#aanmelden">Ik wil starten: account aanvragen</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="assortiment" style="padding-top:10px"><div class="wrap">
+  <h2 class="h2 rv">Veel meer dan <em>hoeden</em>.</h2>
+  <p class="sub rv">Eén leverancier voor het hele jaar: van zomeraccessoires tot winterwarmers en regenkleding. Zo bouwt u een breed assortiment op, zonder tien verschillende leveranciers.</p>
+  <div class="bento" id="bento"></div>
+</div></section>
+
+<section id="kies" style="padding-top:10px"><div class="wrap">
+  <h2 class="h2 rv">Hoe gaat u <em>verkopen</em>?</h2>
+  <p class="sub rv">Kies uw verkoopkanaal en zie waarmee u het beste kunt starten.</p>
+  <div class="tabs rv" id="tabs"></div>
+  <div class="plan rv" id="plan"></div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+  <h2 class="h2 rv">In drie stappen aan de slag.</h2>
+  <div class="steps rv" style="margin-top:40px">
+    <div><h3>Aanmelden</h3><p>Vul hieronder uw gegevens in. Dat duurt twee minuten.</p></div>
+    <div><h3>Goedkeuring</h3><p>Uw account wordt direct aangemaakt bij SSP, met Peter Groen als uw vaste agent.</p></div>
+    <div><h3>Inkopen en verkopen</h3><p>Log in, bekijk alle groothandelsprijzen, stel uw assortiment samen en bestel uit voorraad.</p></div>
+  </div>
+</div></section>
+
+<section class="signup" id="aanmelden" style="padding-top:30px"><div class="wrap">
+  <div class="rv"><h2 class="h2">Klaar om te <em>starten</em>?</h2><p class="sub" style="margin-bottom:0">Vraag gratis en vrijblijvend uw zakelijke account aan.</p>
+  <ul class="checks"><li>Na goedkeuring direct alle groothandelsprijzen zien</li><li>Ruim 40 productgroepen uit voorraad bestellen</li><li>Korting bij vooruitbetaling</li><li>Persoonlijke hulp van Peter Groen, in het Nederlands</li></ul>
+  <div class="agent"><i>PG</i><div><strong>Peter Groen</strong><br><span>Uw handelsagent voor SSP in Nederland</span></div></div></div>
+  <div class="rv"><form class="signup-form" novalidate>
+  <div class="fs" data-step="1">
+    <p class="fs-t">Uw bedrijf</p>
+    <label class="w">Bedrijfsnaam *<input name="company" required></label>
+    <label>KvK-nummer<input name="kvk" inputmode="numeric" placeholder="Ook als u net start"></label>
+    <label>Btw-nummer<input name="vat" placeholder="NL..."></label>
+  </div>
+  <div class="fs" data-step="1">
+    <p class="fs-t">Contactpersoon</p>
+    <label>Voornaam *<input name="first_name" required></label>
+    <label>Achternaam *<input name="last_name" required></label>
+    <label>E-mail *<input name="email" type="email" required></label>
+    <label>Telefoon *<input name="phone" type="tel" required></label>
+  </div>
+  <div class="fs" data-step="2">
+    <p class="fs-t">Adres</p>
+    <label class="w">Straat en huisnummer *<input name="address1" required></label>
+    <label>Postcode *<input name="postcode" required pattern="[1-9][0-9]{3}\s?[A-Za-z]{2}"></label>
+    <label>Plaats *<input name="city" required></label>
+    <label class="w">Provincie *<select name="province" required><option value="">Kies...</option><option>Drenthe</option><option>Flevoland</option><option>Friesland</option><option>Gelderland</option><option>Groningen</option><option>Limburg</option><option>Noord-Brabant</option><option>Noord-Holland</option><option>Overijssel</option><option>Utrecht</option><option>Zeeland</option><option>Zuid-Holland</option></select></label>
+  </div>
+  <div class="fs" data-step="3">
+    <p class="fs-t">Uw login voor ssphats.net</p>
+    <label>Wachtwoord *<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+    <label>Herhaal wachtwoord *<input name="password_confirm" type="password" required minlength="8" autocomplete="new-password"></label>
+    <p class="hint w">Minimaal 8 tekens. Wordt alleen doorgegeven aan SSP Hats en nergens opgeslagen.</p>
+    <label class="chk w"><input type="checkbox" name="mailing_list"> Stuur mij de nieuwsbrief van SSP Hats</label>
+    <label class="chk w"><input type="checkbox" name="consent"> Ik ga akkoord dat mijn gegevens naar SSP Hats Ltd (VK) gaan voor het aanmaken van mijn account, en met hun <a href="https://www.ssphats.net/terms-conditions" target="_blank" rel="noopener">voorwaarden</a>. *</label>
+  </div>
+  <div class="hp" aria-hidden="true"><label>Laat leeg<input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="nav-steps"></div>
+  <button type="submit" class="btn full">Gratis account aanvragen</button>
+  <p class="msg" role="status"></p>
+</form>
+</div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap" style="max-width:880px">
+  <h2 class="h2 rv">Vragen van startende ondernemers</h2>
+  <details><summary>Wat kost een account?</summary><p>Niets. Het aanvragen van een zakelijk account bij SSP is gratis en vrijblijvend.</p></details>
+  <details><summary>Ik ben net begonnen. Kan ik toch een account aanvragen?</summary><p>Ja. SSP levert alleen aan bedrijven, dus ook aan startende webshops en winkels. Een KvK- of btw-nummer is bij de aanvraag niet verplicht, maar helpt wel bij de goedkeuring.</p></details>
+  <details><summary>Verkoopt SSP alleen hoeden?</summary><p>Nee. Naast hoeden en petten levert SSP onder meer mutsen, sjaals en snoods, handschoenen, oorwarmers, tassen, regenlaarzen, paraplu's en regenkleding, vlaggen en een complete kindercollectie.</p></details>
+  <details><summary>Wanneer kan ik bestellen?</summary><p>Zodra SSP uw aanvraag heeft goedgekeurd, logt u in op ssphats.net. Daar ziet u alle prijzen en bestelt u direct.</p></details>
+  <details><summary>Wordt er naar Nederland geleverd?</summary><p>Ja. Boven een bepaald orderbedrag is levering naar Nederland gratis; zie de leveringsvoorwaarden op ssphats.net.</p></details>
+</div></section>
+
+<form name="aanmelding" data-netlify="true" netlify-honeypot="website" hidden>
+  <input name="company"><input name="kvk"><input name="vat"><input name="first_name"><input name="last_name">
+  <input name="email"><input name="phone"><input name="address1"><input name="postcode"><input name="city">
+  <input name="province"><input name="mailing_list"><input name="ssp_status"><input name="website">
+</form>
+<footer><div class="wrap"><span>SSP Hats &amp; Accessories Nederland · Handelsagent Peter Groen</span><span><a href="/privacy.html">Privacy</a> · Productfoto's © SSP Hats Ltd</span></div></footer>
+<script>
+{const IMG='https://www.sspaccessoires.de/uploads/';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function backup(d,status){
+  const p=new URLSearchParams();p.append('form-name','aanmelding');
+  ['company','kvk','vat','first_name','last_name','email','phone','address1','postcode','city','province'].forEach(k=>p.append(k,d[k]||''));
+  p.append('mailing_list',d.mailing_list?'ja':'nee');p.append('ssp_status',status);
+  try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()})}catch(_){}
+}
+function bindForm(form){
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();const msg=$('.msg',form);let ok=true;
+    if(form.website&&form.website.value)return;
+    $$('input,select',form).forEach(el=>{el.classList.remove('bad');if(el.type!=='checkbox'&&!el.checkValidity()){el.classList.add('bad');ok=false}});
+    if(form.password.value!==form.password_confirm.value){form.password_confirm.classList.add('bad');msg.textContent='De wachtwoorden komen niet overeen.';return}
+    if(!ok){msg.textContent='Controleer de rood gemarkeerde velden.';return}
+    if(!form.consent.checked){msg.textContent='Geef akkoord om uw gegevens door te sturen naar SSP Hats.';return}
+    const d=Object.fromEntries(new FormData(form).entries());d.mailing_list=form.mailing_list.checked;
+    const btn=$('button[type=submit]',form);btn.disabled=true;btn.textContent='Bezig met aanvragen...';msg.textContent='';
+    let r;
+    try{const x=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});r=await x.json().catch(()=>({ok:false,error:'Onverwacht antwoord van de server.'}))}
+    catch(_){r={ok:false,error:'Geen verbinding.'}}
+    if(r.fieldErrors){msg.textContent=r.error;btn.disabled=false;btn.textContent='Gratis account aanvragen';return}
+    await backup(d,r.ok?'Aangemaakt op ssphats.net':'NIET automatisch aangemaakt: '+(r.error||'onbekende fout'));
+    form.innerHTML=r.ok
+      ?`<div class="done"><div class="tick">✓</div><h3>Bedankt, ${esc(d.first_name)}!</h3><p>Uw aanvraag is doorgestuurd naar SSP, met Peter Groen als uw handelsagent. Na goedkeuring logt u in op <a href="https://www.ssphats.net/customer/login" target="_blank" rel="noopener">ssphats.net</a> met <b>${esc(d.email)}</b> en het gekozen wachtwoord.</p></div>`
+      :`<div class="done"><div class="tick">✓</div><h3>Bedankt, ${esc(d.first_name)}!</h3><p>We hebben uw aanvraag ontvangen. Peter Groen zorgt dat uw account bij SSP wordt aangemaakt en neemt zo nodig contact met u op.</p></div>`;
+  });
+}
+$$('form.signup-form').forEach(bindForm);
+
+const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>30),{passive:true});
+const W=['Sjaals','Handschoenen','Tassen','Regenlaarzen','Paraplu’s','Vlaggen','Mutsen','Petten','Hoeden','Oorwarmers','Snoods','Kinderaccessoires','Regenkleding','Outdoor'];
+const w=W.map(x=>`<span>${x}</span>`).join('');$('#words').innerHTML=w+w;
+const REEL=['category/Bags_1.jpg','category/Scarves.jpg','category/Adult_Wellies_2.jpg','product/GL1301-_LADIES_KNIITED_SHEEP_CUFF_GLOVES_2.jpg','category/Umbrellas__Rainwear_2.jpg','category/Flags.jpg','product/H92_-_MENS_8-PANEL_CAP.jpg','category/Earwarmers__Headbands.jpg','product/A1993-_ADULTS_SHEEP_PRINT_BOBBLE_HAT-_FLEECE_LINING_3.jpg','category/Childrens_Wellies_2.jpg','category/menu_Lightweight_Scarves.jpg','product/S10_MENS_STRAW_TRILBY_1.jpg','category/Womens_Bags.jpg','product/GC9_-_CHILDRENS_MAGIC_GLOVES.jpg'];
+const r=REEL.map(p=>`<img src="${IMG+p}" alt="">`).join('');$('#reel').innerHTML=r+r;
+// assortiment
+const G=[
+ ['Sjaals, snoods &amp; neckwarmers','Licht voor de zomer, warm voor de winter','category/Scarves.jpg','big'],
+ ['Handschoenen','Dames, heren en kinderen','category/Gloves.jpg',''],
+ ['Tassen','Shoppers, schoudertassen en meer','category/Bags_1.jpg',''],
+ ['Regenlaarzen','Voor volwassenen en kinderen','category/Adult_Wellies_2.jpg','wide'],
+ ['Hoeden &amp; petten','Flat caps, fedora’s, stro, baseball caps','category/Flat_Caps.jpg','big'],
+ ['Paraplu’s &amp; regenkleding','Droog de deur uit','category/Umbrellas__Rainwear_2.jpg',''],
+ ['Mutsen','Gebreid, ski, trapper en faux fur','category/Knitted_Hats.jpg',''],
+ ['Kinderaccessoires','Van zonnehoedjes tot wantjes','category/Childrens_Summer.jpg','wide'],
+ ['Oorwarmers &amp; haarbanden','Kleine prijs, grote omzet','category/Earwarmers__Headbands.jpg',''],
+ ['Vlaggen','Voor feesten, events en sport','category/Flags.jpg',''],
+ ['Outdoor &amp; camouflage','Voor jacht, vissen en buitenleven','category/Camouflage_Accessories_1.jpg',''],
+ ['Fascinators &amp; gelegenheid','Bruiloften, races en feesten','category/Fascinators.jpg','']];
+$('#bento').innerHTML=G.map(g=>`<a href="#aanmelden" class="tile ${g[3]}"><img loading="lazy" src="${IMG+g[2]}" alt=""><div><h3>${g[0]}</h3><p>${g[1]}</p></div></a>`).join('');
+// calculator
+const P=[['Sjaal',6,19.95,80],['Handschoenen',4,14.95,100],['Tas',9,29.95,40],['Pet',5,17.95,90],['Regenlaarzen',14,39.95,30]];
+$('#presets').innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join('');
+const eur=v=>'€ '+v.toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2});
+const eur0=v=>'€ '+Math.round(v).toLocaleString('nl-NL');
+function calc(){const b=+$('#buy').value,s=+$('#sell').value,q=+$('#qty').value,net=s/1.21,m=net-b;
+$('#o1').textContent=eur(b);$('#o2').textContent=eur(s);$('#o3').textContent=q+' st.';
+$('#r1').textContent=eur0(m*q);$('#r4').textContent=eur0(m*q*12);$('#r2').textContent=eur(m);$('#r3').textContent=(net>0?Math.round(m/net*100):0)+'%';}
+function preset(i){const p=P[i];$('#buy').value=p[1];$('#sell').value=p[2];$('#qty').value=p[3];$$('#presets button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));calc();}
+$('#presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)preset(+b.dataset.i)});
+['buy','sell','qty'].forEach(id=>$('#'+id).addEventListener('input',()=>{$$('#presets button').forEach(b=>b.classList.remove('on'));calc()}));
+preset(0);
+// keuzehulp
+const C=(n,s)=>({n,s});
+const plans=[
+ {t:'Webshop',h:'Start online met een breed, seizoensgebonden aanbod',p:'Accessoires zijn licht, makkelijk te verzenden en het hele jaar door gewild.',l:['Begin met 3 tot 5 productgroepen die bij uw doelgroep passen','Wissel per seizoen: zomer licht en zonnig, winter warm en regenbestendig','Verhoog uw orderwaarde met kleine aanvullers zoals oorwarmers en handschoenen'],c:[C('Sjaals','category/Scarves.jpg'),C('Handschoenen','category/Gloves.jpg'),C('Tassen','category/Womens_Bags.jpg'),C('Petten','category/Baseball_Caps.jpg'),C('Mutsen','category/Knitted_Hats.jpg'),C('Oorwarmers','category/Earwarmers__Headbands.jpg')]},
+ {t:'Winkel of boetiek',h:'Extra omzet op een paar vierkante meter',p:'Accessoires zijn ideale aanvullers bij mode, cadeaus of lifestyle, met veel keuze op weinig ruimte.',l:['Combineer sjaals, tassen en hoeden in één presentatie','Speel in op cadeaumomenten en feestdagen','Vul snel aan uit voorraad wanneer iets goed loopt'],c:[C('Tassen','category/Bags_1.jpg'),C('Lichte sjaals','category/menu_Lightweight_Scarves.jpg'),C('Fascinators','category/Fascinators.jpg'),C('Wolvilt','category/menu_Wool_Felt_Hats_8.jpg'),C('Handschoenen','category/Gloves_1.jpg'),C('Faux fur','category/Faux_Fur_Hats_1.jpg')]},
+ {t:'Markt, events of tuincentrum',h:'Snelle lopers voor buiten',p:'Op markten, evenementen en in tuincentra verkopen praktische producten die direct gebruikt worden.',l:['Regenlaarzen, paraplu’s en regenkleding voor wisselvallig weer','Vlaggen en petten voor sportevenementen en feesten','Kinderaccessoires voor gezinnen'],c:[C('Regenlaarzen','category/Adult_Wellies_2.jpg'),C('Kinderlaarzen','category/Childrens_Wellies_2.jpg'),C('Paraplu’s','category/Umbrellas__Rainwear_2.jpg'),C('Vlaggen','category/Flags.jpg'),C('Zonnehoeden','category/Sun_Hats.jpg'),C('Outdoor','category/Camouflage_Accessories_1.jpg')]}];
+$('#tabs').innerHTML=plans.map((p,i)=>`<button data-i="${i}">${p.t}</button>`).join('');
+function show(i){const p=plans[i];$$('#tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+$('#plan').innerHTML=`<div><h3>${p.h}</h3><p>${p.p}</p><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#aanmelden">Hiermee starten</a></div><div class="picks">${p.c.map((c,k)=>`<div style="animation-delay:${k*60}ms"><img src="${IMG+c.s}" alt=""><span>${c.n}</span></div>`).join('')}</div>`;}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});show(0);
+// formulier in 3 stappen
+const f=$('.signup-form'),sub=$('button[type=submit]',f),ns=$('.nav-steps',f);
+f.insertAdjacentHTML('afterbegin','<div class="bar"><i id="bar"></i></div><p class="stepl" id="stepl"></p>');
+function go(n){$$('.fs',f).forEach(s=>s.classList.toggle('hide',+s.dataset.step!==n));$('#bar').style.width=(n/3*100)+'%';$('#stepl').textContent='Stap '+n+' van 3';
+ns.innerHTML=(n>1?'<button type="button" class="btn ghost" id="back">Terug</button>':'')+(n<3?'<button type="button" class="btn" id="fwd">Volgende</button>':'');
+sub.style.display=n===3?'':'none';
+if($('#back'))$('#back').onclick=()=>go(n-1);
+if($('#fwd'))$('#fwd').onclick=()=>{let ok=true;$$('.fs[data-step="'+n+'"] input,.fs[data-step="'+n+'"] select',f).forEach(el=>{const v=el.checkValidity();el.classList.toggle('bad',!v);if(!v)ok=false});$('.msg',f).textContent=ok?'':'Vul de verplichte velden in.';if(ok)go(n+1)};}
+go(1);
+}
+</script></body></html>
