@@ -1,0 +1,13 @@
+body{margin:0;background:#101112;color:#f4f4f2;font:17px/1.75 Sora,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:50px 24px 70px}
+a{color:#ff5a6e}
+.logo{color:#f4f4f2;text-decoration:none;font-weight:800}.logo span{color:#e5243b}
+h1{font-size:2.3rem;line-height:1.15;letter-spacing:-.03em;margin:30px 0 8px}
+h2{font-size:1.25rem;margin:34px 0 8px}
+p,li{color:#c9c9c6}ul,ol{padding-left:22px}li{margin:6px 0}b{color:#f4f4f2}
+.meta{color:#8a8a87;font-size:.9rem}
+.cta{background:#1a1b1d;border:1px solid #2a2c2f;border-radius:14px;padding:6px 24px 18px;margin-top:40px}
+.btn{display:inline-block;background:#e5243b;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px}
+.list a{display:block;padding:16px 0;border-bottom:1px solid #2a2c2f;text-decoration:none;color:#f4f4f2;font-weight:600}
+.list span{display:block;color:#a3a3a0;font-weight:400;font-size:.92rem}
+footer{max-width:760px;margin:0 auto;padding:20px 24px 40px;color:#8a8a87;font-size:.85rem}footer a{color:#8a8a87}
