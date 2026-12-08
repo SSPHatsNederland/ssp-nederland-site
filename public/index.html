@@ -120,6 +120,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:28px}
 .nav-steps{display:flex;gap:10px;margin-bottom:6px}.nav-steps .btn{flex:1}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .btn[disabled]{opacity:.6;cursor:wait;transform:none}
+.wait{margin-top:14px;padding:12px 14px;border-radius:12px;background:#2a1e10;color:#f3d9a8;font-size:.92rem}
 .msg{color:var(--acc2);min-height:1.3em;margin-top:8px;font-size:.9rem}
 .done{text-align:center;padding:30px 6px}.tick{width:64px;height:64px;border-radius:50%;background:var(--ok);font-size:2rem;display:grid;place-items:center;margin:0 auto 14px}.done h3{font-size:1.6rem;margin-bottom:8px}.done p{color:var(--soft)}.small{font-size:.8rem;margin-top:10px}
 details{border-bottom:1px solid var(--line);padding:22px 0}
@@ -275,8 +276,8 @@ function bindForm(form){
     if(r.fieldErrors){msg.textContent=r.error;btn.disabled=false;btn.textContent='Gratis account aanvragen';return}
     await backup(d,r.ok?'Aangemaakt op ssphats.net':'NIET automatisch aangemaakt: '+(r.error||'onbekende fout'));
     form.innerHTML=r.ok
-      ?`<div class="done"><div class="tick">✓</div><h3>Bedankt, ${esc(d.first_name)}!</h3><p>Uw aanvraag is doorgestuurd naar SSP, met Peter Groen als uw handelsagent. Na goedkeuring logt u in op <a href="https://www.ssphats.net/customer/login" target="_blank" rel="noopener">ssphats.net</a> met <b>${esc(d.email)}</b> en het gekozen wachtwoord.</p></div>`
-      :`<div class="done"><div class="tick">✓</div><h3>Bedankt, ${esc(d.first_name)}!</h3><p>We hebben uw aanvraag ontvangen. Peter Groen zorgt dat uw account bij SSP wordt aangemaakt en neemt zo nodig contact met u op.</p></div>`;
+      ?`<div class="done"><div class="tick">✓</div><h3>Bedankt, ${esc(d.first_name)}!</h3><p>Uw aanvraag is doorgestuurd naar SSP, met Peter Groen als uw handelsagent. Na goedkeuring logt u in op <a href="https://www.ssphats.net/customer/login" target="_blank" rel="noopener">ssphats.net</a> met <b>${esc(d.email)}</b> en het gekozen wachtwoord.</p><p class="wait">Let op: een e-mail of reactie van SSP Hats (VK) kan tot 24 uur duren. Kijk ook even in uw spamfolder.</p></div>`
+      :`<div class="done"><div class="tick">✓</div><h3>Bedankt, ${esc(d.first_name)}!</h3><p>We hebben uw aanvraag ontvangen. Peter Groen zorgt dat uw account bij SSP wordt aangemaakt en neemt zo nodig contact met u op.</p><p class="wait">Let op: een e-mail of reactie van SSP Hats (VK) kan tot 24 uur duren. Kijk ook even in uw spamfolder.</p></div>`;
   });
 }
 $$('form.signup-form').forEach(bindForm);
