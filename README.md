@@ -12,3 +12,5 @@ Landingspagina die geïnteresseerden een zakelijk account laat aanvragen bij SSP
 1. Add new site → Import from GitHub → kies deze repo. Build-instellingen komen uit `netlify.toml`.
 2. Site configuration → Forms → Form notifications → Add notification → Email: back-upadres.
 3. Domain management → Add a domain → volg de DNS-instructies.
+
+Form detection moet aan staan in Netlify (Forms); na het aanzetten opnieuw deployen.
