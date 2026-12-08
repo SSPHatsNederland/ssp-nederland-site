@@ -222,6 +222,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <label>Wachtwoord *<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
     <label>Herhaal wachtwoord *<input name="password_confirm" type="password" required minlength="8" autocomplete="new-password"></label>
     <p class="hint w">Minimaal 8 tekens. Wordt alleen doorgegeven aan SSP Hats en nergens opgeslagen.</p>
+    <label class="w">Hoe kent u ons?<select name="bron"><option value="">Kies...</option><option>Google</option><option>Facebook</option><option>Instagram</option><option>LinkedIn</option><option>TikTok</option><option>Marktplaats</option><option>Via een andere klant</option><option>Beurs of markt</option><option>E-mail van SSP Nederland</option><option>Anders</option></select></label>
+    <input type="hidden" name="utm">
     <label class="chk w"><input type="checkbox" name="mailing_list"> Stuur mij de nieuwsbrief van SSP Hats</label>
     <label class="chk w"><input type="checkbox" name="consent"> Ik ga akkoord dat mijn gegevens naar SSP Hats Ltd (VK) gaan voor het aanmaken van mijn account, en met hun <a href="https://www.ssphats.net/terms-conditions" target="_blank" rel="noopener">voorwaarden</a>. *</label>
   </div>
@@ -245,9 +247,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <form name="aanmelding" data-netlify="true" netlify-honeypot="website" hidden>
   <input name="company"><input name="kvk"><input name="vat"><input name="first_name"><input name="last_name">
   <input name="email"><input name="phone"><input name="address1"><input name="postcode"><input name="city">
-  <input name="province"><input name="mailing_list"><input name="ssp_status"><input name="website">
+  <input name="province"><input name="mailing_list"><input name="bron"><input name="utm"><input name="ssp_status"><input name="website">
 </form>
-<footer><div class="wrap"><span>SSP Hats &amp; Accessories Nederland · Handelsagent Peter Groen</span><span><a href="/privacy.html">Privacy</a> · Productfoto's © SSP Hats Ltd</span></div></footer>
+<footer><div class="wrap"><span>SSP Hats &amp; Accessories Nederland · Handelsagent Peter Groen</span><span><a href="/blog/">Blog</a> · <a href="/privacy.html">Privacy</a> · Productfoto's © SSP Hats Ltd</span></div></footer>
 <script>
 {const IMG='https://www.sspaccessoires.de/uploads/';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -256,7 +258,7 @@ $$('.rv').forEach(el=>io.observe(el));
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function backup(d,status){
   const p=new URLSearchParams();p.append('form-name','aanmelding');
-  ['company','kvk','vat','first_name','last_name','email','phone','address1','postcode','city','province'].forEach(k=>p.append(k,d[k]||''));
+  ['company','kvk','vat','first_name','last_name','email','phone','address1','postcode','city','province','bron','utm'].forEach(k=>p.append(k,d[k]||''));
   p.append('mailing_list',d.mailing_list?'ja':'nee');p.append('ssp_status',status);
   try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()})}catch(_){}
 }
@@ -280,6 +282,12 @@ function bindForm(form){
       :`<div class="done"><div class="tick">✓</div><h3>Bedankt, ${esc(d.first_name)}!</h3><p>We hebben uw aanvraag ontvangen. Peter Groen zorgt dat uw account bij SSP wordt aangemaakt en neemt zo nodig contact met u op.</p><p class="wait">Let op: een e-mail of reactie van SSP Hats (VK) kan tot 24 uur duren. Kijk ook even in uw spamfolder.</p></div>`;
   });
 }
+// Bronmeting: eerste UTM-bezoek (of verwijzende site) onthouden en met de aanmelding meesturen
+const UTMK='ssp_utm';
+try{const q=new URLSearchParams(location.search),u=['utm_source','utm_medium','utm_campaign','utm_content'].map(k=>q.get(k)?k.slice(4)+'='+q.get(k):'').filter(Boolean).join('; ');
+  const ref=document.referrer&&!document.referrer.includes(location.hostname)?'ref='+new URL(document.referrer).hostname:'';
+  if((u||ref)&&!localStorage.getItem(UTMK))localStorage.setItem(UTMK,(u||ref).slice(0,200));}catch(_){}
+$$('form.signup-form').forEach(f=>{if(f.utm)try{f.utm.value=localStorage.getItem(UTMK)||'direct'}catch(_){f.utm.value='onbekend'}});
 $$('form.signup-form').forEach(bindForm);
 
 const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>30),{passive:true});
